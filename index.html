@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interactive Living Room | Assignment 03</title>
+<style>
+:root{--wall:#e8dfd2;--accent:#a77c55;--ink:#25313a;--chair-x:68%;--chair-y:57%;}
+*{box-sizing:border-box} body{margin:0;background:#eef1f4;color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.app{width:min(1100px,100%);background:#fff;border-radius:18px;box-shadow:0 18px 50px #182b3b20;overflow:hidden}
+.top{padding:20px 26px 14px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #e7ebef}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#74818b}.top h1{font-size:22px;margin:5px 0 0;color:#203f59}.tag{font-size:12px;color:#65727d;background:#f2f5f7;padding:8px 12px;border-radius:30px;white-space:nowrap}
+.stage-wrap{padding:20px 24px 10px;background:linear-gradient(#f7f9fa,#edf1f3)}
+.stage{height:520px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#dfe5e8 0 68%,#c7b49e 68% 100%);perspective:1100px;}
+.wall{position:absolute;inset:0 0 31% 0;background:var(--wall);transition:background .5s;box-shadow:inset 0 -8px 18px #0000000a}
+.floor{position:absolute;left:0;right:0;bottom:0;height:32%;background:repeating-linear-gradient(0deg,#b99d7d 0 2px,#c8b092 2px 72px),linear-gradient(90deg,#c9b092,#b99b79);transform-origin:top;}
+.ceiling-line{position:absolute;top:0;left:0;right:0;height:12px;background:#f5f2ed;box-shadow:0 4px 8px #00000012}
+.window{position:absolute;top:12%;left:7%;width:24%;height:43%;border:10px solid #f6f4ef;background:linear-gradient(135deg,#a9c9d5,#dce9e7 55%,#91b7a6);box-shadow:0 8px 20px #53636a25}
+.window:before,.window:after{content:"";position:absolute;background:#f6f4ef}.window:before{width:7px;top:0;bottom:0;left:50%}.window:after{height:7px;left:0;right:0;top:50%}
+.curtain{position:absolute;top:9%;left:5%;width:28%;height:48%;border-left:12px solid #f2eee8;border-right:12px solid #f2eee8;opacity:.9;pointer-events:none}
+.art{position:absolute;top:13%;right:12%;width:19%;height:25%;background:#d6c4a8;border:9px solid #f5eee3;box-shadow:0 7px 16px #0002}.art:before{content:"";position:absolute;inset:13%;background:linear-gradient(145deg,#78928b 0 42%,#d8b98c 42% 60%,#8c6e58 60%);}
+.console{position:absolute;right:7%;top:43%;width:27%;height:9%;background:#8a6548;border-radius:4px;box-shadow:0 9px 12px #0002}.console:before{content:"";position:absolute;left:8%;right:8%;top:100%;height:46px;border-left:5px solid #634a39;border-right:5px solid #634a39}
+.rug{position:absolute;left:25%;bottom:4%;width:52%;height:24%;border-radius:50%;background:#e7dfd2;transform:skewX(-12deg);box-shadow:inset 0 0 0 5px #d6c9b8,0 8px 10px #0002}
+.sofa{position:absolute;left:12%;bottom:20%;width:38%;height:23%;background:#7e8b86;border-radius:20px 20px 8px 8px;box-shadow:0 12px 16px #0003;z-index:4}
+.sofa:before{content:"";position:absolute;left:0;right:0;top:-27%;height:48%;border-radius:18px 18px 5px 5px;background:#929f98;box-shadow:inset 0 -5px #697871}
+.sofa:after{content:"";position:absolute;left:8%;right:8%;top:6%;height:80%;border-left:2px solid #65766f;border-right:2px solid #65766f}
+.pillow{position:absolute;z-index:5;left:18%;bottom:34%;width:10%;height:10%;background:#d6b58b;border-radius:8px;transform:rotate(-8deg)}
+.table{position:absolute;left:45%;bottom:15%;width:21%;height:8%;background:#8b6344;border-radius:50%;z-index:7;box-shadow:0 10px 8px #0003}.table:after{content:"";position:absolute;left:48%;top:50%;width:8px;height:65px;background:#6d5039}
+.chair{position:absolute;left:var(--chair-x);top:var(--chair-y);width:15%;height:20%;z-index:8;transition:left .8s cubic-bezier(.2,.8,.2,1),top .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 9px 6px #0003)}
+.chair-back{position:absolute;left:10%;top:0;width:80%;height:60%;border-radius:18px 18px 8px 8px;background:#b77c55;border:5px solid #9a6444}
+.chair-seat{position:absolute;left:4%;top:48%;width:92%;height:25%;border-radius:10px;background:#c58c62}
+.leg{position:absolute;top:70%;height:30%;width:6px;background:#604a3a}.leg.l{left:18%}.leg.r{right:18%}
+.plant{position:absolute;right:4%;bottom:17%;width:9%;height:23%;z-index:6}.pot{position:absolute;bottom:0;left:25%;width:52%;height:42%;background:#b77d59;clip-path:polygon(8% 0,92% 0,78% 100%,22% 100%)}
+.leaf{position:absolute;bottom:30%;left:45%;width:13px;height:65%;background:#627e65;border-radius:100% 0 100% 0;transform-origin:bottom}.leaf:nth-child(1){transform:rotate(-38deg)}.leaf:nth-child(2){transform:rotate(0deg);height:78%}.leaf:nth-child(3){transform:rotate(38deg)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px 22px;flex-wrap:wrap}.hint{font-size:13px;color:#65727d;line-height:1.5;max-width:440px}.buttons{display:flex;gap:9px;flex-wrap:wrap}button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:13px}button.primary{background:#24577a;color:white}button.secondary{background:#eaf0f4;color:#24577a}button:hover{filter:brightness(.96)}
+.caption{font-size:11px;color:#7b8790;text-align:center;padding:0 20px 16px}
+@media(max-width:650px){.stage{height:380px}.top{align-items:flex-start;flex-direction:column}.stage-wrap{padding:12px}.controls{padding:14px}.hint{max-width:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div><div class="eyebrow">ASSIGNMENT 03 · CODEPEN INTERACTION</div><h1>Interactive Living Room Design</h1></div><div class="tag">Interior Design · VR Concept</div></header>
+  <section class="stage-wrap">
+    <div class="stage" id="room" aria-label="Interactive living room scene">
+      <div class="wall" id="wall"></div><div class="floor"></div><div class="ceiling-line"></div>
+      <div class="window"></div><div class="curtain"></div><div class="art"></div><div class="console"></div>
+      <div class="rug"></div><div class="sofa"></div><div class="pillow"></div><div class="table"></div>
+      <div class="chair" id="chair"><div class="chair-back"></div><div class="chair-seat"></div><i class="leg l"></i><i class="leg r"></i></div>
+      <div class="plant"><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><div class="pot"></div></div>
+    </div>
+  </section>
+  <section class="controls">
+    <div class="hint"><strong>Try the design:</strong> move the accent chair to improve circulation around the coffee table, then change the wall finish to a calm sage green.</div>
+    <div class="buttons"><button class="primary" id="moveBtn">Move the chair</button><button class="secondary" id="wallBtn">Change wall color</button><button class="secondary" id="resetBtn">Reset room</button></div>
+  </section>
+  <div class="caption">Concept visualization for a living-room layout review. Use the buttons to test the before-and-after design.</div>
+</main>
+<script>
+const chair=document.getElementById('chair');
+const wall=document.getElementById('wall');
+let moved=false, recolored=false;
+document.getElementById('moveBtn').addEventListener('click',()=>{
+  moved=!moved;
+  chair.style.left=moved?'53%':'68%';
+  chair.style.top=moved?'59%':'57%';
+  document.getElementById('moveBtn').textContent=moved?'Return chair':'Move the chair';
+});
+document.getElementById('wallBtn').addEventListener('click',()=>{
+  recolored=!recolored;
+  wall.style.background=recolored?'#aebdaf':'#e8dfd2';
+  document.getElementById('wallBtn').textContent=recolored?'Restore wall color':'Change wall color';
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  moved=false;recolored=false;chair.style.left='68%';chair.style.top='57%';wall.style.background='#e8dfd2';
+  document.getElementById('moveBtn').textContent='Move the chair';
+  document.getElementById('wallBtn').textContent='Change wall color';
+});
+</script>
+</body>
+</html>
